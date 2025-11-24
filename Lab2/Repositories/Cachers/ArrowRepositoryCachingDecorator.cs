@@ -19,7 +19,7 @@ namespace Lab2.Repositories.Cachers
         {
             return await _cache.GetOrCreateAsync("arrows_all", entry =>
             {
-                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(10);
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10);
                 return _inner.GetAllAsync();
             });
         }
@@ -28,7 +28,7 @@ namespace Lab2.Repositories.Cachers
         {
             return await _cache.GetOrCreateAsync($"arrow_{id}", entry =>
             {
-                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(10);
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10);
                 return _inner.GetByIdAsync(id);
             });
         }
